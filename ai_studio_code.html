@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanha Medical & General Store | Pharmacy in Vatika, Jaipur</title>
+    
+    <!-- Google Fonts: Inter for a modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for premium icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --medical-green: #1a6b3c;
+            --accent-green: #2ecc71;
+            --soft-white: #f8fafc;
+            --dark-blue: #1e293b;
+            --whatsapp-color: #25d366;
+            --star-gold: #fbbf24;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--dark-blue);
+            line-height: 1.6;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--medical-green);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-cta {
+            background: var(--medical-green);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(135deg, rgba(26, 107, 60, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 8% 120px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .rating-stars {
+            color: var(--star-gold);
+            margin-bottom: 30px;
+            font-size: 1.3rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 35px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-call { background: white; color: var(--medical-green); }
+        .btn-whatsapp { background: var(--whatsapp-color); color: white; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        /* --- Stats/Timing Bar --- */
+        .info-bar {
+            background: var(--soft-white);
+            padding: 30px 8%;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-item i { color: var(--medical-green); font-size: 1.5rem; margin-bottom: 10px; display: block; }
+        .info-item span { font-weight: 700; color: var(--dark-blue); }
+        .info-item p { font-size: 0.85rem; color: #64748b; }
+
+        /* --- Services Section --- */
+        .section { padding: 100px 8%; }
+        .header-center { text-align: center; margin-bottom: 60px; }
+        .header-center h2 { font-size: 2.5rem; color: var(--medical-green); margin-bottom: 15px; }
+
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            border: 1px solid #f1f5f9;
+            transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .service-card:hover { border-color: var(--medical-green); transform: translateY(-10px); }
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--soft-white);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--medical-green);
+            margin-bottom: 25px;
+        }
+
+        /* --- Prescription CTA --- */
+        .prescription-banner {
+            background: var(--medical-green);
+            border-radius: 30px;
+            padding: 60px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .prescription-content h3 { font-size: 2rem; margin-bottom: 15px; }
+
+        /* --- Reviews --- */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--soft-white);
+            padding: 30px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .review-card i.quote {
+            font-size: 2rem;
+            color: #cbd5e1;
+            position: absolute;
+            top: 20px;
+            right: 30px;
+        }
+
+        /* --- Contact Section --- */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .map-box {
+            height: 450px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background: var(--dark-blue);
+            color: white;
+            padding: 60px 8% 30px;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .contact-layout { grid-template-columns: 1fr; }
+            .prescription-banner { text-align: center; justify-content: center; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.2rem; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-container">
+            <i class="fas fa-hand-holding-medical" style="font-size: 2rem; color: var(--medical-green);"></i>
+            <div class="logo-text">Kanha Medical</div>
+        </div>
+        <a href="tel:07727987862" class="nav-cta"><i class="fas fa-phone"></i> Emergency Call</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-badge">Verified Pharmaceutical Provider</div>
+        <h1>Kanha Medical &<br>General Store</h1>
+        <p>Your healthcare partner in Vatika, Jaipur. Providing genuine medicines, health supplements, and daily essentials with professional care.</p>
+        
+        <div class="rating-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <span style="font-size: 1rem; color: white; margin-left: 10px; opacity: 0.8;">5.0 Rated by Customers</span>
+        </div>
+
+        <div class="btn-group">
+            <a href="https://wa.me/917727987862?text=Hello, I would like to order medicines." class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> Order via WhatsApp
+            </a>
+            <a href="tel:07727987862" class="btn btn-call">
+                <i class="fas fa-phone-alt"></i> 077279 87862
+            </a>
+        </div>
+    </header>
+
+    <!-- Info Bar -->
+    <div class="info-bar">
+        <div class="info-item">
+            <i class="far fa-clock"></i>
+            <span>07:00 AM - 09:00 PM</span>
+            <p>Store Working Hours</p>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-truck"></i>
+            <span>Home Delivery</span>
+            <p>9:00 AM - 8:00 PM</p>
+        </div>
+        <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Vatika, Sanganer</span>
+            <p>Primary Service Area</p>
+        </div>
+    </div>
+
+    <!-- Services -->
+    <section class="section">
+        <div class="header-center">
+            <h2>Our Specialized Services</h2>
+            <p>Comprehensive healthcare solutions at your doorstep</p>
+        </div>
+
+        <div class="services-container">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-pills"></i></div>
+                <h3>All Medicines</h3>
+                <p>Wide range of prescription and over-the-counter medicines including chronic care medications.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-baby"></i></div>
+                <h3>Baby & Personal Care</h3>
+                <p>Premium baby food, diapers, and a complete range of personal hygiene products.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-heartbeat"></i></div>
+                <h3>Supplements</h3>
+                <p>High-quality vitamins, protein supplements, and wellness products for all ages.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prescription Banner -->
+    <section class="section" style="padding-top: 0;">
+        <div class="prescription-banner">
+            <div class="prescription-content">
+                <h3>Quick Prescription Upload</h3>
+                <p>Send your prescription via WhatsApp for instant confirmation and home delivery.</p>
+            </div>
+            <a href="https://wa.me/917727987862?text=Hi, sending my prescription for delivery." class="btn btn-call" style="background: white; color: var(--medical-green);">
+                <i class="fas fa-upload"></i> Upload Now
+            </a>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section" style="background: #ffffff;">
+        <div class="header-center">
+            <h2>Customer Experiences</h2>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <i class="fas fa-quote-right quote"></i>
+                <div class="rating-stars" style="font-size: 1rem; margin-bottom: 15px;">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"Friendly staff with great experience. They always guide you correctly about the medicines."</p>
+                <h4 style="margin-top: 20px;">Vijesh Solanki</h4>
+            </div>
+            <div class="review-card">
+                <i class="fas fa-quote-right quote"></i>
+                <div class="rating-stars" style="font-size: 1rem; margin-bottom: 15px;">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"The owner is very professional and amazing. Highly recommend this store for everyone in Vatika."</p>
+                <h4 style="margin-top: 20px;">Verified Customer</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" style="background: var(--soft-white);">
+        <div class="contact-layout">
+            <div>
+                <h2 style="font-size: 2.5rem; color: var(--medical-green); margin-bottom: 20px;">Get In Touch</h2>
+                <p style="margin-bottom: 30px;">Visit us at our store or order online for fast home delivery in Vatika and Sanganer area.</p>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: var(--medical-green);">Store Address</h4>
+                    <p>Near Shree Shyam Paradise, Sanganer, Vatika, Jaipur, Rajasthan 303905</p>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <h4 style="color: var(--medical-green);">Contact Number</h4>
+                    <p>+91 77279 87862</p>
+                </div>
+
+                <a href="https://wa.me/917727987862" class="btn btn-whatsapp" style="display: inline-flex;">
+                    <i class="fab fa-whatsapp"></i> Chat with Pharmacist
+                </a>
+            </div>
+            <div class="map-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3564.551!2d75.812345!3d26.712345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396e6f1!2sVatika%20Jaipur!5e0!3m2!1sen!2sin!4v1625000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Kanha Medical and General Store. All rights reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.6;">Your Health, Our Priority.</p>
+    </footer>
+
+</body>
+</html>
